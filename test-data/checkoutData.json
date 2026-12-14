@@ -1,0 +1,15 @@
+{
+  "shipping": {
+    "fullName": "Nived Test",
+    "address": "123 Marine Drive, Apt 4B",
+    "city": "Mumbai",
+    "pincode": "400001",
+    "phone": "+91 98765 43210"
+  },
+  "payment": {
+    "cardNumber": "4111 1111 1111 1111",
+    "expiry": "12/28",
+    "cvv": "123",
+    "upiId": "nived@upi"
+  }
+}

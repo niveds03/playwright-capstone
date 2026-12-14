@@ -1,0 +1,29 @@
+{
+  "validUser": {
+    "email": "test@playlab.com",
+    "password": "Password123"
+  },
+  "negativeCases": [
+    {
+      "name": "empty fields",
+      "email": "",
+      "password": "",
+      "expectedEmailError": "Email is required",
+      "expectedPasswordError": "Password is required"
+    },
+    {
+      "name": "invalid email format and short password",
+      "email": "invalid-email",
+      "password": "123",
+      "expectedEmailError": "Please enter a valid email",
+      "expectedPasswordError": "Password must be at least 6 characters"
+    },
+    {
+      "name": "wrong credentials",
+      "email": "wrong@playlab.com",
+      "password": "WrongPassword123",
+      "expectedEmailError": "Invalid credentials. Try: test@playlab.com / Password123",
+      "expectedPasswordError": ""
+    }
+  ]
+}

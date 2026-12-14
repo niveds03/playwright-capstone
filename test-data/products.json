@@ -1,0 +1,18 @@
+{
+  "products": [
+    { "slug": "lamborghini", "name": "Lamborghini Huracan", "price": 32100000 },
+    {
+      "slug": "triumph",
+      "name": "Triumph Speed Triple 1200",
+      "price": 1695000
+    },
+    { "slug": "seiko", "name": "Seiko Presage Cocktail Time", "price": 32500 },
+    { "slug": "yacht", "name": "Oceanis Luxury Yacht", "price": 18500000 }
+  ],
+  "coupons": {
+    "flat10": "FLAT10",
+    "first500": "FIRST500",
+    "speed20": "SPEED20",
+    "invalid": "INVALID99"
+  }
+}
