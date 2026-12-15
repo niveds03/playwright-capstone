@@ -67,27 +67,4 @@ test.describe('Cart and Coupon Functionality', () => {
     await expect(cartPage.couponMsg).toContainText('20% off automobiles');
     await expect(cartPage.discount).toContainText('64,20,000');
   });
-  //   test('applies valid coupons and rejects invalid or under-minimum coupons', async () => {
-  //     await shoppingPage.addToCart('seiko'); // ₹32,500
-
-  //     await cartPage.applyCoupon(productData.coupons.invalid);
-  //     await expect(cartPage.couponMsg).toHaveText('Invalid coupon code.');
-
-  //     // FLAT10 fails when order is below ₹50,000
-  //     await cartPage.applyCoupon(productData.coupons.flat10);
-  //     await expect(cartPage.couponMsg).toHaveText(
-  //       'Minimum order of ₹50,000 required.'
-  //     );
-
-  //     // FIRST500 works on ₹32,500 -> ₹32,000
-  //     await cartPage.applyCoupon(productData.coupons.first500);
-  //     await expect(cartPage.couponMsg).toContainText('FIRST500');
-  //     await expect(cartPage.total).toContainText('32,000');
-
-  //     // Add a second Seiko (total ₹65,000 >= ₹50,000) so FLAT10 succeeds -> ₹58,500
-  //     await shoppingPage.addToCart('seiko');
-  //     await cartPage.applyCoupon(productData.coupons.flat10);
-  //     await expect(cartPage.couponMsg).toContainText('FLAT10');
-  //     await expect(cartPage.total).toContainText('58,500');
-  //   });
 });
