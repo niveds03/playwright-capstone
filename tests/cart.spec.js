@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/pageFixtures.js';
 import { ShoppingPage } from '../pages/ShoppingPage.js';
 import { CartPage } from '../pages/CartPage.js';
 import productData from '../test-data/products.json' with { type: 'json' };
@@ -28,7 +28,6 @@ test.describe('Cart and Coupon Functionality', () => {
     await expect(cartPage.cartCount).toHaveText('0');
   });
 
-  //
   test('applies valid coupons and rejects invalid or under-minimum coupons', async () => {
     await shoppingPage.addToCart('seiko'); // ₹32,500
 

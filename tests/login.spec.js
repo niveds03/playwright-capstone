@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/pageFixtures.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import loginData from '../test-data/loginData.json' with { type: 'json' };
 import { generateWrongCredentials } from '../utils/testDataGenerator.js';

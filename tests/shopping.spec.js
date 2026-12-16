@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/pageFixtures.js';
 import { ShoppingPage } from '../pages/ShoppingPage.js';
 import { CheckoutPage } from '../pages/CheckoutPage.js';
 import productData from '../test-data/products.json' with { type: 'json' };

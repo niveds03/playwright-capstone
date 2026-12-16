@@ -3,29 +3,55 @@ export class AdditionalFeaturesPage {
     this.page = page;
 
     // 1. Registration Form (#forms)
-    this.fullName = page.getByTestId('input-fullname');
-    this.email = page.getByTestId('input-email');
-    this.password = page.locator('#password');
-    this.country = page.getByTestId('select-country');
-    this.radioMale = page.getByTestId('radio-male');
-    this.checkJs = page.getByTestId('check-js');
-    this.checkTerms = page.getByTestId('check-terms');
-    this.registerBtn = page.getByTestId('btn-register');
+    const regCard = page.getByTestId('registration-card');
+    this.fullName = regCard.getByPlaceholder('John Doe');
+    this.email = regCard.getByLabel('Email Address *');
+    this.password = regCard.getByPlaceholder('Min 8 characters');
+    this.phone = regCard.getByPlaceholder('+1 (555) 000-0000');
+    this.dob = regCard.getByLabel('Date of Birth');
+    this.country = regCard.getByLabel('Country');
+    this.genderMale = regCard.getByRole('radio', { name: 'Male', exact: true });
+    this.skillJs = regCard.getByRole('checkbox', { name: 'JavaScript' });
+    this.skillPython = regCard.getByRole('checkbox', { name: 'Python' });
+    this.bio = regCard.getByPlaceholder('Tell us about yourself...');
+    this.charCount = regCard.getByTestId('char-count');
+    this.terms = regCard.getByRole('checkbox', {
+      name: /I agree to the Terms & Conditions/i,
+    });
+    this.registerBtn = regCard.getByRole('button', { name: 'Register' });
     this.formSuccess = page.getByTestId('form-success');
 
-    // 2. Native Dialogs (#modals)
-    this.nativeConfirmBtn = page.getByTestId('native-confirm');
-    this.nativePromptBtn = page.getByTestId('native-prompt');
-    this.nativeResult = page.getByTestId('native-result');
+    // 2. Slider & Range (#forms)
+    this.volumeSlider = page.getByRole('slider', { name: /Volume:/ });
+    this.volumeValue = page.locator('#volumeValue');
+    this.priceSlider = page.getByRole('slider', { name: /Price Range:/ });
+    this.priceValue = page.locator('#priceValue');
 
-    // 3. Tabs (#tabsAccordion)
-    this.tabBtn2 = page.getByTestId('tab-btn-2');
-    this.tabBtn4 = page.getByTestId('tab-btn-4');
-    this.tabContent2 = page.getByTestId('tab-content-2');
+    // 3. File Upload (#uploads-downloads)
+    this.singleFileInput = page.locator('#singleFileInput');
+    this.singleUploadBtn = page.getByTestId('single-upload-btn');
+    this.singleUploadStatus = page.getByTestId('single-upload-status');
 
-    // 4. Network UI (#network)
-    this.fetchUsersBtn = page.getByTestId('fetch-users-btn');
-    this.fetchUsersStatus = page.getByTestId('fetch-users-status');
+    // 4. Auto-Suggestion (#forms)
+    this.autoSuggestInput = page
+      .getByTestId('autocomplete-card')
+      .getByPlaceholder('Type to search...');
+
+    // 5. Multiple-Select (#forms)
+    this.multiSelect = page.getByLabel('Select Frameworks');
+    this.selectedFrameworks = page.getByTestId('selected-frameworks');
+
+    // 6. Searchable Dropdown (#forms)
+    this.searchableInput = page.getByPlaceholder('Type to filter cities...');
+    this.searchableMenu = page.locator('#searchableDropdownMenu');
+    this.searchableResult = page.getByTestId('searchable-dropdown-result');
+
+    // 7. Cascading Dropdown (#forms)
+    const cascadeCard = page.getByTestId('cascading-dropdown-card');
+    this.cascadeContinent = cascadeCard.getByLabel('Continent');
+    this.cascadeCountry = cascadeCard.getByLabel('Country');
+    this.cascadeCity = cascadeCard.getByLabel('City');
+    this.cascadeResult = cascadeCard.getByTestId('cascade-result');
   }
 
   async gotoSection(hash) {

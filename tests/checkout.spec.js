@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/pageFixtures.js';
 import { ShoppingPage } from '../pages/ShoppingPage.js';
 import { CartPage } from '../pages/CartPage.js';
 import { CheckoutPage } from '../pages/CheckoutPage.js';
@@ -42,7 +42,7 @@ test.describe('Checkout Flow', () => {
     await checkoutPage.fillShippingAddress(shipping);
     await checkoutPage.continueToPayment();
 
-    // Default: Card
+    // Card
     await expect(checkoutPage.cardFields).toBeVisible();
     await checkoutPage.fillCardDetails(payment);
 
@@ -56,5 +56,28 @@ test.describe('Checkout Flow', () => {
     await checkoutPage.payOptionCod.click();
     await expect(checkoutPage.upiField).toBeHidden();
     await expect(checkoutPage.cardFields).toBeHidden();
+  });
+  test('places order successfully with Cash on Delivery and resets cart', async () => {
+    const shipping = generateShippingData();
+
+    await checkoutPage.fillShippingAddress(shipping);
+    await checkoutPage.continueToPayment();
+
+    await checkoutPage.payOptionCod.click();
+    await checkoutPage.placeOrderBtn.click();
+
+    // Verify confirmation screen & dynamic Order ID
+    await expect(checkoutPage.stepConfirmation).toBeVisible();
+    await expect(checkoutPage.stepConfirmation).toContainText(
+      'Order Placed Successfully!'
+    );
+    await expect(checkoutPage.orderId).toHaveText(/^Order ID: ORD-[A-Z0-9]+$/);
+
+    // check cart is cleared
+    await expect(shoppingPage.cartCount).toHaveText('0');
+
+    //  Continue Shopping closes modal
+    await checkoutPage.continueShoppingBtn.click();
+    await expect(checkoutPage.overlay).toBeHidden();
   });
 });

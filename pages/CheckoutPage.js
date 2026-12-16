@@ -4,7 +4,7 @@ export class CheckoutPage {
     this.overlay = page.getByTestId('shop-checkout-overlay');
     this.closeBtn = page.getByTestId('shop-checkout-close');
 
-    // Step 1: Address
+    //Address
     this.stepAddress = page.getByTestId('shop-step-address');
     this.fullName = page.getByTestId('shop-fullname');
     this.address = page.getByTestId('shop-address');
@@ -13,7 +13,7 @@ export class CheckoutPage {
     this.phone = page.getByTestId('shop-phone');
     this.toPaymentBtn = page.getByTestId('shop-to-payment');
 
-    // Step 2: Payment
+    //Payment
     this.stepPayment = page.getByTestId('shop-step-payment');
     this.payOptionCard = page.getByTestId('pay-option-card');
     this.payOptionUpi = page.getByTestId('pay-option-upi');
@@ -26,6 +26,9 @@ export class CheckoutPage {
     this.upiId = page.getByTestId('shop-upi-id');
     this.backToAddressBtn = page.getByTestId('shop-back-address');
     this.placeOrderBtn = page.getByTestId('shop-place-order');
+    this.stepConfirmation = page.getByTestId('shop-step-confirmation');
+    this.orderId = page.getByTestId('shop-order-id');
+    this.continueShoppingBtn = page.getByTestId('shop-continue-shopping');
   }
 
   async fillShippingAddress(data) {
