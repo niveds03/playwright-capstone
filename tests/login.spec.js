@@ -29,6 +29,8 @@ test.describe('Login Functionality', () => {
   });
 
   test('Positive: password visibility toggle switches input type', async () => {
+    const { password } = loginData.validUser;
+    await loginPage.passwordInput.fill(password);
     await expect(loginPage.passwordInput).toHaveAttribute('type', 'password');
     await loginPage.togglePasswordBtn.click();
     await expect(loginPage.passwordInput).toHaveAttribute('type', 'text');
