@@ -1,25 +1,25 @@
 export class CartPage {
   constructor(page) {
     this.page = page;
-    this.cartPanel = page.getByTestId('shop-cart-panel');
-    this.cartCount = page.getByTestId('shop-cart-count');
+    this.cartPanel = page.locator('#shopCartPanel');
+    this.cartCount = page.locator('#shopCartCount');
     this.cartEmptyMsg = page.locator('#shopCartEmpty');
-    this.cartSummary = page.getByTestId('shop-cart-summary');
-    this.couponInput = page.getByTestId('shop-coupon-input');
-    this.applyCouponBtn = page.getByTestId('shop-apply-coupon');
-    this.couponMsg = page.getByTestId('shop-coupon-msg');
-    this.subtotal = page.getByTestId('shop-subtotal');
-    this.discount = page.getByTestId('shop-discount');
-    this.total = page.getByTestId('shop-total');
-    this.checkoutBtn = page.getByTestId('shop-checkout-btn');
+    this.cartSummary = page.locator('#shopCartSummary');
+    this.couponInput = page.locator('#shopCouponInput');
+    this.applyCouponBtn = page.locator('#shopApplyCoupon');
+    this.couponMsg = page.locator('#shopCouponMsg');
+    this.subtotal = page.locator('#shopSubtotal');
+    this.discount = page.locator('#shopDiscount');
+    this.total = page.locator('#shopTotal');
+    this.checkoutBtn = page.locator('#shopCheckoutBtn');
   }
 
   getCartItem(slug) {
-    return this.page.getByTestId(`cart-item-${slug}`);
+    return this.page.locator(`[data-testid="cart-item-${slug}"]`);
   }
 
   async removeItem(slug) {
-    await this.page.getByTestId(`remove-${slug}`).click();
+    await this.page.locator(`[data-testid="remove-${slug}"]`).click();
   }
 
   async applyCoupon(code) {

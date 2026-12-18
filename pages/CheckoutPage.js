@@ -1,34 +1,36 @@
 export class CheckoutPage {
   constructor(page) {
     this.page = page;
-    this.overlay = page.getByTestId('shop-checkout-overlay');
-    this.closeBtn = page.getByTestId('shop-checkout-close');
+    this.overlay = page.locator('#shopCheckoutOverlay');
+    this.closeBtn = page.locator('#shopCheckoutClose');
 
-    //Address
-    this.stepAddress = page.getByTestId('shop-step-address');
-    this.fullName = page.getByTestId('shop-fullname');
-    this.address = page.getByTestId('shop-address');
-    this.city = page.getByTestId('shop-city');
-    this.pincode = page.getByTestId('shop-pincode');
-    this.phone = page.getByTestId('shop-phone');
-    this.toPaymentBtn = page.getByTestId('shop-to-payment');
+    // Address
+    this.stepAddress = page.locator('#shopStepAddress');
+    this.fullName = page.locator('#shopFullName');
+    this.address = page.locator('#shopAddress');
+    this.city = page.locator('#shopCity');
+    this.pincode = page.locator('#shopPincode');
+    this.phone = page.locator('#shopPhone');
+    this.toPaymentBtn = page.locator('#shopToPayment');
 
-    //Payment
-    this.stepPayment = page.getByTestId('shop-step-payment');
-    this.payOptionCard = page.getByTestId('pay-option-card');
-    this.payOptionUpi = page.getByTestId('pay-option-upi');
-    this.payOptionCod = page.getByTestId('pay-option-cod');
-    this.cardFields = page.getByTestId('shop-card-fields');
-    this.cardNumber = page.getByTestId('shop-card-number');
-    this.cardExpiry = page.getByTestId('shop-card-expiry');
-    this.cardCvv = page.getByTestId('shop-card-cvv');
-    this.upiField = page.getByTestId('shop-upi-field');
-    this.upiId = page.getByTestId('shop-upi-id');
-    this.backToAddressBtn = page.getByTestId('shop-back-address');
-    this.placeOrderBtn = page.getByTestId('shop-place-order');
-    this.stepConfirmation = page.getByTestId('shop-step-confirmation');
-    this.orderId = page.getByTestId('shop-order-id');
-    this.continueShoppingBtn = page.getByTestId('shop-continue-shopping');
+    // Payment
+    this.stepPayment = page.locator('#shopStepPayment');
+    this.payOptionCard = page.locator('[data-testid="pay-option-card"]');
+    this.payOptionUpi = page.locator('[data-testid="pay-option-upi"]');
+    this.payOptionCod = page.locator('[data-testid="pay-option-cod"]');
+    this.cardFields = page.locator('#shopCardFields');
+    this.cardNumber = page.locator('#shopCardNumber');
+    this.cardExpiry = page.locator('#shopCardExpiry');
+    this.cardCvv = page.locator('#shopCardCvv');
+    this.upiField = page.locator('#shopUpiField');
+    this.upiId = page.locator('#shopUpiId');
+    this.backToAddressBtn = page.locator('#shopBackToAddress');
+    this.placeOrderBtn = page.locator('#shopPlaceOrder');
+
+    // Confirmation
+    this.stepConfirmation = page.locator('#shopStepConfirmation');
+    this.orderId = page.locator('#shopStepConfirmation .shop-order-id');
+    this.continueShoppingBtn = page.locator('#shopContinueShopping');
   }
 
   async fillShippingAddress(data) {
